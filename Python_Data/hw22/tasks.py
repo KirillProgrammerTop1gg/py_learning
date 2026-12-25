@@ -1,15 +1,16 @@
 import pandas as pd
 import time
+import gc
 
 # Task 1
 aggregated_sum = 0
 aggregated_count = 0
 
 for chunk in pd.read_csv("homework.csv", chunksize=10000):
-    aggregated_sum += chunk["score"].sum()
-    aggregated_count += chunk["score"].count()
+    aggregated_sum += chunk["Price"].sum()
+    aggregated_count += chunk["Price"].count()
 
-print(f"Task 1\nMean score: {aggregated_sum / aggregated_count:.2f}\n")
+print(f"Task 1\nMean Price: {aggregated_sum / aggregated_count:.2f}\n")
 
 
 # Task 2
@@ -20,6 +21,7 @@ normal_time = time.time() - start
 normal_memory = df.memory_usage(deep=True).sum()
 normal_types = df.dtypes
 del df
+gc.collect()
 
 # Optimized
 start = time.time()
